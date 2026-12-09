@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: curl-cffi
-  version: 0.17.0
+  version: "0.17.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,14 +10,14 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/curl_cffi-${{ version }}.tar.gz
-  sha256: 31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c
+  sha256: ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254
   patches:
     - if: osx
       then:
         - fix-symbol-not-found-on-macos.patch
 
 build:
-  number: 1
+  number: 0
   skip:
     # XXX: wait for someone to fix it on win
     - win
