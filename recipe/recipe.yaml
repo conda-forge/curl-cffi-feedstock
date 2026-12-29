@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: curl-cffi
-  version: "0.17.1"
+  version: "0.18.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/curl_cffi-${{ version }}.tar.gz
-  sha256: ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254
+  sha256: d36a8547aa595d36da1c4b6ae1403060c0fc88483a37d2624c3e6c686da89574
   patches:
     - if: osx
       then:
