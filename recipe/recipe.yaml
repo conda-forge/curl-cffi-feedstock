@@ -19,9 +19,11 @@ source:
 build:
   number: 0
   skip:
-    # XXX: wait for someone to fix it on win
-    - win
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    - win and target_platform != "win-64"
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    - if: target_platform == "win-64"
+      then: copy /Y lib64\libcurl-impersonate.dll "%SP_DIR%\curl_cffi\"
 
 
 requirements:
@@ -51,7 +53,10 @@ tests:
 about:
   summary: libcurl ffi bindings for Python, with impersonation support.
   license: MIT
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - if: target_platform == "win-64"
+      then: lib64/LICENSE*
   homepage: https://github.com/lexiforest/curl_cffi
 
 extra:

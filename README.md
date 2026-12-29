@@ -3,6 +3,19 @@ About curl-cffi-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/curl-cffi-feedstock/blob/main/LICENSE.txt)
 
+
+About curl-cffi
+---------------
+
+Home: https://github.com/lexiforest/curl_cffi
+
+Package license: MIT
+
+Summary: libcurl ffi bindings for Python, with impersonation support.
+
+About curl-cffi
+---------------
+
 Home: https://github.com/lexiforest/curl_cffi
 
 Package license: MIT
